@@ -1,12 +1,12 @@
 {
-  "name": "Календарь рыбалка",
-  "short_name": "Рыбалка",
-  "description": "Нерестовый запрет: Волгоградская и Саратовская области",
+  "name": "Календарь рыбака — клёв",
+  "short_name": "Клёв",
+  "description": "Прогноз клёва для Палласовского и Старополтавского районов",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#121a22",
-  "theme_color": "#121a22",
+  "background_color": "#101a22",
+  "theme_color": "#101a22",
   "lang": "ru",
   "icons": [
     {
