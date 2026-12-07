@@ -3,20 +3,31 @@
 <meta name=theme-color content="#101a22"><title>Календарь рыбака — клёв</title>
 <link rel=manifest href=manifest.webmanifest><link rel=apple-touch-icon href=apple-touch-icon.png>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#101a22;color:#eaf2f5;font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:16px;max-width:760px;margin:auto}
-h1{font-size:21px;margin:8px 0 2px}.sub{color:#93a9b5;font-size:13px;margin-bottom:14px}
-.tabs{display:flex;gap:8px;margin-bottom:14px}.tab{flex:1;padding:11px 6px;border:1px solid #35505f;background:#1b2833;color:#cfe2ea;border-radius:12px;font-size:14px;cursor:pointer}.tab.on{background:#2b7a8c;color:#fff;border-color:#4bb3c9}
-.card{background:#1b2833;border:1px solid #2c4250;border-radius:16px;padding:14px;margin-bottom:10px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:10px}.name{font-weight:600;font-size:16px}.dates{color:#c6d6dd;font-size:13px;margin-top:2px}
-.score{font-size:26px;font-weight:800;min-width:52px;text-align:right}.green{color:#7fe0ac}.light{color:#a8e0a0}.amber{color:#ffd98a}.red{color:#ff9d8f}
-.bar{height:6px;background:#263845;border-radius:9px;overflow:hidden;margin:10px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,#3c8fa3,#7fe0ac);border-radius:9px}
-.note{color:#a8bcc6;font-size:12.5px;margin-top:4px}.time{font-size:13px;margin-top:8px;color:#cfe2ea}.time b{color:#9ff0c2}
-.legend{font-size:12px;color:#93a9b5;margin:18px 0 6px}.src{font-size:11px;color:#718793;margin-top:16px;line-height:1.6}
-button.install{display:none;margin:8px 0 12px;padding:8px 14px;border-radius:10px;border:1px solid #4bb3c9;background:#22424e;color:#cfefff;cursor:pointer}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:radial-gradient(900px 420px at 15% -8%,#194352 0%,#101a22 60%);color:#eaf2f5;font:600 16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:calc(12px + env(safe-area-inset-top)) 14px calc(24px + env(safe-area-inset-bottom));max-width:760px;margin:auto}
+header{display:flex;align-items:center;gap:12px;margin:4px 0 12px}
+.logo{width:56px;height:56px;border-radius:16px;box-shadow:0 6px 22px #0007;flex:none}
+h1{font-size:23px;font-weight:850;margin:0;letter-spacing:-.4px;background:linear-gradient(90deg,#eaf2f5,#8fe0c2);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:#a8c0cb;font-size:13px;font-weight:650;margin-top:2px}
+.live{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:#8fe0c2;background:#173b3a;border:1px solid #2c6b62;border-radius:99px;padding:4px 11px;margin-bottom:14px}
+.dot{width:7px;height:7px;border-radius:50%;background:#7fe0ac;box-shadow:0 0 0 4px #7fe0ac22;animation:blink 2s infinite}
+@keyframes blink{50%{opacity:.35;box-shadow:0 0 0 8px #7fe0ac00}}
+.card{position:relative;overflow:hidden;background:linear-gradient(135deg,#203340,#182630);border:1px solid #33525f;border-radius:18px;padding:15px;margin-bottom:11px;box-shadow:0 6px 18px #0004;animation:rise .4s both}
+.card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,#4bb3c9,#7fe0ac)}
+.card:nth-child(2){animation-delay:.04s}.card:nth-child(3){animation-delay:.08s}.card:nth-child(4){animation-delay:.12s}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}.name{font-weight:850;font-size:17px}.dates{color:#cfe2ea;font-size:13.5px;font-weight:750;margin-top:2px}
+.score{font-size:29px;font-weight:900;min-width:54px;text-align:right;line-height:1}.green{color:#7fe0ac}.light{color:#b6e89a}.amber{color:#ffd98a}.red{color:#ff9d8f}
+.bar{height:7px;background:#263845;border-radius:9px;overflow:hidden;margin:11px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,#3c8fa3,#7fe0ac);border-radius:9px;transition:width .5s ease}
+.note{color:#bdd0da;font-size:12.5px;font-weight:600;margin-top:5px}.time{font-size:13.5px;font-weight:700;margin-top:8px;color:#dcecf2}.time b{color:#9ff0c2}
+.legend{font-size:12px;font-weight:650;color:#9fb8c4;margin:18px 0 6px}.src{font-size:11px;font-weight:550;color:#76909d;margin-top:16px;line-height:1.6}
+button.install{display:none;width:100%;margin:8px 0 14px;padding:12px;border-radius:12px;border:1px solid #4bb3c9;background:linear-gradient(90deg,#1c4a55,#245b60);color:#dff6ff;font-weight:800;font-size:15px;cursor:pointer}
+@media(max-width:420px){body{padding-left:11px;padding-right:11px}h1{font-size:21px}.logo{width:48px;height:48px}.card{padding:13px}.name{font-size:16px}.score{font-size:26px}}
 </style></head><body>
-<h1>Календарь рыбака · клёв</h1><div class=sub id=sub></div>
+<header><img class=logo src=icon-192.png alt=""><div><h1>Календарь рыбака</h1><div class=sub>Прогноз клёва · Торгун</div></div></header>
+<div class=sub id=sub></div><div class=live><span class=dot></span>прогноз обновляется при открытии · 7 дней</div>
 <button class=install id=install>Установить на телефон</button>
-<div class=tabs><button class=tab data-id=torgun>Торгун</button><button class=tab data-id=pallas>Палласовский</button><button class=tab data-id=star>Старополтавский</button></div>
+
 <div id=list></div>
 <div class=legend>Оценка клёва 0–100 по лунной фазе, давлению и его скачкам, температуре, ветру и осадкам. Примерная, не гарантия улова.</div>
 <div class=src>Погода: Open-Meteo (European Centre for Medium-Range Weather Forecasts), прогноз на 7 дней, обновляется при открытии. Фаза луны рассчитывается астрономически по синодическому циклу 29,53 сут. Лучшее время — примерно за час до восхода и за час до заката солнца.</div>
