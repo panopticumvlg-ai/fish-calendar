@@ -1,22 +1,23 @@
 <!doctype html><html lang=ru><head><meta charset=utf-8>
 <meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name=theme-color content="#121a22"><title>Календарь рыбалка</title>
+<meta name=theme-color content="#101a22"><title>Календарь рыбака — клёв</title>
 <link rel=manifest href=manifest.webmanifest><link rel=apple-touch-icon href=apple-touch-icon.png>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#121a22;color:#eaf2f5;font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:16px;max-width:820px;margin:auto}
-h1{font-size:22px;margin:8px 0 4px}.sub{color:#93a9b5;font-size:14px;margin-bottom:16px}
-.tabs{display:flex;gap:8px;margin-bottom:16px}.tab{flex:1;padding:10px;border:1px solid #35505f;background:#1b2833;color:#cfe2ea;border-radius:12px;font-size:15px;cursor:pointer}.tab.on{background:#2b7a8c;color:#fff;border-color:#4bb3c9}
+*{box-sizing:border-box}body{margin:0;background:#101a22;color:#eaf2f5;font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:16px;max-width:760px;margin:auto}
+h1{font-size:21px;margin:8px 0 2px}.sub{color:#93a9b5;font-size:13px;margin-bottom:14px}
+.tabs{display:flex;gap:8px;margin-bottom:14px}.tab{flex:1;padding:11px 6px;border:1px solid #35505f;background:#1b2833;color:#cfe2ea;border-radius:12px;font-size:14px;cursor:pointer}.tab.on{background:#2b7a8c;color:#fff;border-color:#4bb3c9}
 .card{background:#1b2833;border:1px solid #2c4250;border-radius:16px;padding:14px;margin-bottom:10px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.name{font-weight:600}.dates{color:#93a9b5;font-size:13px}.badge{padding:4px 10px;border-radius:99px;font-size:12px;font-weight:700;white-space:nowrap}.red{background:#5e2222;color:#ffb4a8}.amber{background:#5a441d;color:#ffd98a}.green{background:#1d523a;color:#9ff0c2}
-.note{color:#b8c9d2;font-size:14px;margin-top:6px}.ok{color:#9ff0c2}.warn{color:#ffd98a}.bad{color:#ffb4a8}
-.legend{font-size:12px;color:#93a9b5;margin:18px 0 6px}.src{font-size:11px;color:#718793;margin-top:18px;line-height:1.6}
-button.install{display:none;margin:10px 0;padding:8px 14px;border-radius:10px;border:1px solid #4bb3c9;background:#22424e;color:#cfefff;cursor:pointer}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}.name{font-weight:600;font-size:16px}.dates{color:#c6d6dd;font-size:13px;margin-top:2px}
+.score{font-size:26px;font-weight:800;min-width:52px;text-align:right}.green{color:#7fe0ac}.light{color:#a8e0a0}.amber{color:#ffd98a}.red{color:#ff9d8f}
+.bar{height:6px;background:#263845;border-radius:9px;overflow:hidden;margin:10px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,#3c8fa3,#7fe0ac);border-radius:9px}
+.note{color:#a8bcc6;font-size:12.5px;margin-top:4px}.time{font-size:13px;margin-top:8px;color:#cfe2ea}.time b{color:#9ff0c2}
+.legend{font-size:12px;color:#93a9b5;margin:18px 0 6px}.src{font-size:11px;color:#718793;margin-top:16px;line-height:1.6}
+button.install{display:none;margin:8px 0 12px;padding:8px 14px;border-radius:10px;border:1px solid #4bb3c9;background:#22424e;color:#cfefff;cursor:pointer}
 </style></head><body>
-<h1>Календарь рыбалка</h1><div class=sub>Волгоградская и Саратовская области · нерестовый запрет и сезонные правила</div>
+<h1>Календарь рыбака · клёв</h1><div class=sub id=sub></div>
 <button class=install id=install>Установить на телефон</button>
-<div class=tabs><button class="tab on" data-r=vg>Волгоградская</button><button class=tab data-r=sr>Саратовская</button></div>
+<div class=tabs><button class=tab data-id=pallas>Палласовский</button><button class=tab data-id=star>Старополтавский</button></div>
 <div id=list></div>
-<div class=legend>Красный — полный запрет · Жёлтый — можно только с берега одной удочкой · Зелёный — разрешено</div>
-<div class=src>Источник: Правила рыболовства для Волжско-Каспийского бассейна, приказ Минсельхоза №695 от 13.10.2022 (ред. от 11.03.2025), и официальные сообщения рыбоохраны. Сроки приведены на 2026 год и Перезаписываются только при изменении правил. Перед выездом проверяйте актуальность на сайте территориального управления Росрыболовства.</div>
+<div class=legend>Оценка клёва 0–100 по лунной фазе, давлению и его скачкам, температуре, ветру и осадкам. Примерная, не гарантия улова.</div>
+<div class=src>Погода: Open-Meteo (European Centre for Medium-Range Weather Forecasts), прогноз на 7 дней, обновляется при открытии. Фаза луны рассчитывается астрономически по синодическому циклу 29,53 сут. Лучшее время — примерно за час до восхода и за час до заката солнца.</div>
 <script src=app.js></script></body></html>
