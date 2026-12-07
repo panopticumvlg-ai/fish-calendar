@@ -1,7 +1,5 @@
 const PLACES=[
- {id:"torgun",name:"Торгун · Старополтавский р-н",center:"с. Торгун",lat:50.287948,lon:47.129245},
- {id:"pallas",name:"Палласовский район",center:"Палласовка",lat:50.04914,lon:46.8855},
- {id:"star",name:"Старополтавский район",center:"Старая Полтавка",lat:50.47683,lon:46.48275}
+ {id:"torgun",name:"Торгун",center:"с. Торгун, Старополтавский р-н",lat:50.287948,lon:47.129245}
 ];
 const SYN=29.530588853, REF=2451550.1; // новолуние 06.01.2000
 const WMO={0:"ясно",1:"малооблачно",2:"облачно",3:"пасмурно",45:"туман",48:"иней",51:"морось",53:"морось",55:"морось",61:"дождь",63:"дождь",65:"дождь",71:"снег",73:"снег",75:"снег",80:"ливень",81:"ливень",82:"ливень",95:"гроза",96:"гроза с градом",99:"гроза с градом"};
@@ -63,7 +61,6 @@ const MON=["января","февраля","марта","апреля","мая",
 const WD=["вс","пн","вт","ср","чт","пт","сб"];
 function render(){
   const place=PLACES.find(x=>x.id===cur);
-  document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t.dataset.id===cur));
   const sub=document.getElementById("sub");
   sub.textContent=place.name+" · "+place.center+" · "+place.lat.toFixed(3)+", "+place.lon.toFixed(3);
   const box=document.getElementById("list");
@@ -79,7 +76,6 @@ function render(){
     <div class=time>Лучшее время: <b>утро ${x.morning}</b> и <b>вечер ${x.evening}</b></div></div>`;
   }).join("");
 }
-document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{cur=t.dataset.id;if(!cache[cur])load(PLACES.find(p=>p.id===cur)).then(d=>{cache[cur]=build(d);render()}).catch(e=>{cache[cur]={error:e.message};render()});else render()});
 async function init(){
   render();
   try{const d=await load(PLACES[0]);cache[cur]=build(d);render()}catch(e){cache[cur]={error:e.message};render()}
