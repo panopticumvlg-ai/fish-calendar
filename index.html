@@ -10,6 +10,7 @@ header{display:flex;align-items:center;gap:12px;margin:4px 0 12px}
 h1{font-size:23px;font-weight:850;margin:0;letter-spacing:-.4px;background:linear-gradient(90deg,#eaf2f5,#8fe0c2);-webkit-background-clip:text;background-clip:text;color:transparent}
 .sub{color:#a8c0cb;font-size:13px;font-weight:650;margin-top:2px}
 .live{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:#8fe0c2;background:#173b3a;border:1px solid #2c6b62;border-radius:99px;padding:4px 11px;margin-bottom:14px}
+.ver{font-size:11px;font-weight:800;color:#6fd6c0;letter-spacing:.5px;margin-bottom:7px}
 .dot{width:7px;height:7px;border-radius:50%;background:#7fe0ac;box-shadow:0 0 0 4px #7fe0ac22;animation:blink 2s infinite}
 @keyframes blink{50%{opacity:.35;box-shadow:0 0 0 8px #7fe0ac00}}
 .card{position:relative;overflow:hidden;background:linear-gradient(135deg,#203340,#182630);border:1px solid #33525f;border-radius:18px;padding:15px;margin-bottom:11px;box-shadow:0 6px 18px #0004;animation:rise .4s both}
@@ -25,7 +26,7 @@ button.install{display:none;width:100%;margin:8px 0 14px;padding:12px;border-rad
 @media(max-width:420px){body{padding-left:11px;padding-right:11px}h1{font-size:21px}.logo{width:48px;height:48px}.card{padding:13px}.name{font-size:16px}.score{font-size:26px}}
 </style></head><body>
 <header><img class=logo src=icon-192.png alt=""><div><h1>Календарь рыбака</h1><div class=sub>Прогноз клёва · Торгун</div></div></header>
-<div class=sub id=sub></div><div class=live><span class=dot></span>прогноз обновляется при открытии · 7 дней</div>
+<div class=ver>обновлено 07.12 · v1.3</div><div class=sub id=sub></div><div class=live><span class=dot></span>прогноз обновляется при открытии · 7 дней</div>
 <button class=install id=install>Установить на телефон</button>
 
 <div id=list></div>
